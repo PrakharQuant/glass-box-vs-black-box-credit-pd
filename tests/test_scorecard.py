@@ -1,4 +1,6 @@
 """Test scorecard points scaling: base 600 at 50:1, PDO 20."""
+import numpy as np
+
 def test_points_scaling():
     # PDO 20 means odds double every 20 points
     # At 600, odds 50:1 => PD = 1/51

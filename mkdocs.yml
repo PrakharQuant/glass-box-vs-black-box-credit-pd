@@ -1,0 +1,59 @@
+site_name: Glass Box vs Black Box — Credit PD Validation
+site_url: https://prakharquant.github.io/glass-box-vs-black-box-credit-pd/
+repo_url: https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd
+repo_name: PrakharQuant/glass-box-vs-black-box-credit-pd
+
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - scheme: slate
+      primary: indigo
+      accent: indigo
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - toc.integrate
+    - search.suggest
+    - content.code.copy
+
+extra:
+  social:
+    - icon: fontawesome/brands/linkedin
+      link: https://www.linkedin.com/in/prakhar-gupta-5b7250372
+    - icon: fontawesome/brands/twitter
+      link: https://x.com/PrakharQuant
+    - icon: fontawesome/solid/envelope
+      link: mailto:bestofprakhar@gmail.com
+
+markdown_extensions:
+  - pymdownx.arithmatex:
+      generic: true
+  - pymdownx.superfences
+  - admonition
+  - tables
+  - footnotes
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - Home: index.md
+  - Data & Design: data.md
+  - The Three Models: models.md
+  - Validation Results: validation.md
+  - Experiment E1 — Correlation Trap: e1.md
+  - Experiment E2 — Risk Officer Guardrails: e2.md
+  - Experiment E3 — Reason-Code Agreement: e3.md
+  - Validation Memo: memo.md
+  - Limitations & Next Steps: limitations.md
+  - Reproduce: reproduce.md

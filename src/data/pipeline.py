@@ -6,7 +6,6 @@ so every loan has had time to mature.
 import yaml
 from pathlib import Path
 import pandas as pd
-from sklearn.model_selection import train_test_split
 import numpy as np
 
 def load_config():
@@ -15,10 +14,13 @@ def load_config():
 
 def main():
     cfg = load_config()
-    raw_path = Path(cfg["data"]["raw_path"])
+    full = Path(cfg["data"].get("full_path", "data/raw/accepted_2007_to_2018Q4.csv"))
+    sample = Path(cfg["data"]["raw_path"])
+    raw_path = full if full.exists() else sample
     if not raw_path.exists():
         raise FileNotFoundError(f"Run make data first. Missing {raw_path}")
     
+    print(f"Loading {raw_path}")
     df = pd.read_csv(raw_path, low_memory=False)
     # Target definition
     pos = cfg["target"]["positive"]
@@ -27,7 +29,7 @@ def main():
     df["default"] = df["loan_status"].isin(pos).astype(int)
     
     # Censoring fix
-    df["issue_d"] = pd.to_datetime(df["issue_d"], format="%b-%Y")
+    df["issue_d"] = pd.to_datetime(df["issue_d"], format="%b-%Y", errors="coerce")
     df = df[df["term"].str.contains("36")].copy()
     df = df[df["issue_d"].dt.year <= cfg["data"]["max_issue_year"]].copy()
     
@@ -38,7 +40,6 @@ def main():
     
     out = Path(cfg["data"]["processed_path"])
     out.parent.mkdir(parents=True, exist_ok=True)
-    # Save splits or full with flag; for simplicity save full filtered
     df.to_parquet(out)
     print(f"Processed {len(df)} loans. Train/Val/Test sizes: {len(train)}/{len(val)}/{len(test)}")
 

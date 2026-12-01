@@ -15,20 +15,18 @@ Validated the way a bank Model Risk Management (MRM) team would. Key finding: EB
 
 **Site:** [https://prakharquant.github.io/glass-box-vs-black-box-credit-pd/](https://prakharquant.github.io/glass-box-vs-black-box-credit-pd/)
 
-## Results (OOT 2015)
-
-Run `make all` after downloading the data to generate the full results table and charts from `results/` and `figures/`. All metrics on the site are produced by code.
-
-## How to Run
+## How to Run (no large download needed)
 
 ```bash
 git clone https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd.git
 cd glass-box-vs-black-box-credit-pd
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-make data          # follow instructions to download Lending Club data
+make data          # generates a small sample if the full 1.3 GB file is missing
 make all           # train, validate, experiments, site
 ```
+
+The sample is enough to exercise the full pipeline. For production-style numbers, download the full dataset from Kaggle and point `raw_path` in `config.yaml` to it.
 
 ## Structure
 

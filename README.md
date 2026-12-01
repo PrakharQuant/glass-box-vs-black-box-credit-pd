@@ -17,13 +17,7 @@ Validated the way a bank Model Risk Management (MRM) team would. Key finding: EB
 
 ## Results (OOT 2015)
 
-| Model | AUC | Gini | KS | Brier | Training Time |
-|-------|-----|------|----|-------|---------------|
-| Scorecard | -- | -- | -- | -- | -- |
-| XGBoost | -- | -- | -- | -- | -- |
-| EBM | -- | -- | -- | -- | -- |
-
-*(Generated from results/ — see site for full table)*
+Run `make all` after downloading the data to generate the full results table and charts from `results/` and `figures/`. All metrics on the site are produced by code.
 
 ## How to Run
 
@@ -32,7 +26,7 @@ git clone https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd.git
 cd glass-box-vs-black-box-credit-pd
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-make data          # downloads Lending Club data
+make data          # follow instructions to download Lending Club data
 make all           # train, validate, experiments, site
 ```
 

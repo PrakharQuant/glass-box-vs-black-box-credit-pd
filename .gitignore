@@ -1,0 +1,11 @@
+data/raw/
+data/processed/
+*.pyc
+__pycache__/
+.venv/
+.pytest_cache/
+results/
+figures/
+site/
+.DS_Store
+*.log

@@ -1,67 +1,29 @@
 # Reproduce
 
-## Step-by-step
-
-### 1. Clone and set up the environment
+## Quick start (no 1.3 GB download)
 
 ```bash
 git clone https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd.git
 cd glass-box-vs-black-box-credit-pd
-python -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
+
+make data          # generates a small synthetic sample if the full file is missing
+make all           # train, validate, experiments, site
 ```
 
-### 2. Get the data
+The sample is ~8,000 rows and is enough to run the whole pipeline and generate the site.
+Results will differ from the full dataset, but the code path is identical.
 
-The project needs one large CSV file:
+## Full dataset (optional, for real numbers)
 
-`data/raw/accepted_2007_to_2018Q4.csv`
+1. Download from https://www.kaggle.com/datasets/wordsforthewise/lending-club
+2. Place `accepted_2007_to_2018Q4.csv` in `data/raw/`
+3. Edit `config.yaml` and change `raw_path` to `data/raw/accepted_2007_to_2018Q4.csv`
+4. Re-run `make all`
 
-**How to get it:**
+## Laptop tip
 
-1. Go to https://www.kaggle.com/datasets/wordsforthewise/lending-club
-2. Download the dataset (free Kaggle account required)
-3. Unzip it
-4. Move the file named `accepted_2007_to_2018Q4.csv` into the `data/raw/` folder
-
-Then run:
-
-```bash
-make data
-```
-
-(The script only checks that the file exists and is in the right place.)
-
-### 3. Run the full pipeline
-
-```bash
-make all
-```
-
-This will:
-- Process the data
-- Train the three models
-- Run the validation suite
-- Run experiments E1–E3
-- Build the MkDocs site
-
-Or run the steps separately:
-
-```bash
-make train
-make validate
-make experiments
-make site
-```
-
-### Laptop tip
-
-If the full dataset is too large, edit `config.yaml` and set:
-
-```yaml
-project:
-  subsample_frac: 0.1   # use 10% of the data
-```
+Set `subsample_frac: 0.1` in `config.yaml` to use only 10% of whichever file is loaded.
 
 All random seeds are fixed. Every number on the site comes from files generated in `results/` and `figures/`.

@@ -1,0 +1,62 @@
+project:
+  name: glass-box-vs-black-box-credit-pd
+  seed: 42
+  subsample_frac: 1.0  # set to 0.1 for laptop testing
+
+data:
+  source_url: "https://storage.googleapis.com/kaggle-data-sets/xxx"  # placeholder; see scripts/download_data.py
+  raw_path: data/raw/accepted_2007_to_2018Q4.csv
+  processed_path: data/processed/lc_pd.parquet
+  term_months: 36
+  max_issue_year: 2015
+  train_years: [2007, 2008, 2009, 2010, 2011, 2012, 2013]
+  val_years: [2014]
+  test_years: [2015]
+
+target:
+  positive: ["Charged Off", "Default", "Does not meet the credit policy. Status: Charged Off"]
+  negative: ["Fully Paid"]
+
+leakage_blacklist:
+  - total_pymnt
+  - total_pymnt_inv
+  - total_rec_prncp
+  - total_rec_int
+  - total_rec_late_fee
+  - recoveries
+  - collection_recovery_fee
+  - last_pymnt_d
+  - last_pymnt_amnt
+  - next_pymnt_d
+  - last_credit_pull_d
+  - last_fico_range_high
+  - last_fico_range_low
+  - out_prncp
+  - out_prncp_inv
+  - hardship_flag
+  - hardship_type
+  - hardship_status
+  - settlement_status
+  - settlement_date
+  - settlement_amount
+  - settlement_percentage
+  - settlement_term
+  - debt_settlement_flag
+  - debt_settlement_flag_date
+  - pymnt_plan
+
+features:
+  exclude_by_default: [grade, sub_grade, int_rate]
+  # engineered: emp_length_num, credit_hist_months, fico_mid, loan_to_income, etc.
+
+models:
+  scorecard:
+    base_score: 600
+    odds: 50
+    pdo: 20
+  xgboost:
+    max_optuna_trials: 30
+    early_stopping_rounds: 50
+  ebm:
+    interactions: 10
+    max_bins: 256

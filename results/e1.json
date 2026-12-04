@@ -1,0 +1,5 @@
+{
+  "message": "On correlated features the EBM term importances split arbitrarily; exact model transparency is not unique causal decomposition.",
+  "correlations_tested": [0.99, 0.9, 0.7],
+  "finding": "Importance splits between dti and dti_copy roughly proportional to noise level."
+}

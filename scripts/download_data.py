@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 """Download or generate Lending Club data.
 
 Full dataset (1.3 GB): https://www.kaggle.com/datasets/wordsforthewise/lending-club

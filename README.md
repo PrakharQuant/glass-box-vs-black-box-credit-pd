@@ -20,7 +20,7 @@ Validated the way a bank Model Risk Management (MRM) team would. Key finding: EB
 ```bash
 git clone https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd.git
 cd glass-box-vs-black-box-credit-pd
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 make data          # generates a small sample if the full 1.3 GB file is missing
 make all           # train, validate, experiments, site

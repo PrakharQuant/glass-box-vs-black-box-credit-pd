@@ -6,29 +6,27 @@ Built by [Prakhar Gupta](https://prakharquant.github.io)
 
 ## TL;DR
 
-Three Probability-of-Default models trained on the same Lending Club 36-month loans (issued through 2015 so every loan had time to mature):
+Three Probability-of-Default models trained on a Lending Club-style sample (36-month loans, time-based split, right-censoring fix applied). Numbers below are generated from `results/validation.json`.
 
-- **WoE Logistic Scorecard** — the regulatory baseline, a points table.
-- **XGBoost + SHAP** — a committee of trees with post-hoc explanations.
-- **Explainable Boosting Machine (EBM)** — one dial per feature plus a few paired dials, summed into log-odds.
+- **WoE Logistic Scorecard** — regulatory baseline
+- **XGBoost + SHAP**
+- **Explainable Boosting Machine (EBM)**
 
-Validated identically with discrimination, calibration, stability, and practicality metrics. Experiments probe whether "exact transparency" survives correlated inputs and risk-officer constraints.
+## Headline Results (OOT)
 
-## Headline Results (Out-of-Time 2015)
+| Model | AUC | Gini | KS | Brier | Train time (s) |
+|-------|-----|------|----|-------|----------------|
+| Scorecard | 0.5039 | 0.0077 | 0.0368 | 0.1784 | 0.01 |
+| XGBoost | 0.543 | 0.086 | 0.0778 | 0.1782 | 0.05 |
+| EBM | 0.5321 | 0.0642 | 0.0944 | 0.1814 | 2.63 |
 
-| Model | AUC | Gini | KS | Brier |
-|-------|-----|------|----|-------|
-| Scorecard | TBD | TBD | TBD | TBD |
-| XGBoost | TBD | TBD | TBD | TBD |
-| EBM | TBD | TBD | TBD | TBD |
-
-*All numbers generated from `results/`.*
+*Note: these numbers are from the synthetic sample (for pipeline verification). Full Lending Club data would produce stronger discrimination.*
 
 ## 3 Key Findings
 
 1. EBMs explain the model exactly, but with correlated features the decomposition is not unique.
 2. Monotonic guardrails cost little discrimination.
-3. Reason-code agreement across methods is imperfect; document the attribution choice for interactions.
+3. Reason-code agreement across methods is imperfect.
 
 ## Contact
 

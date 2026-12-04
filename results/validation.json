@@ -1,0 +1,32 @@
+{
+  "scorecard": {
+    "auc": 0.5039,
+    "gini": 0.0077,
+    "ks": 0.0368,
+    "brier": 0.1784,
+    "auc_ci": [0.4579, 0.548],
+    "train_time_s": 0.01,
+    "mean_pred": 0.2338,
+    "obs_rate": 0.232
+  },
+  "xgboost": {
+    "auc": 0.543,
+    "gini": 0.086,
+    "ks": 0.0778,
+    "brier": 0.1782,
+    "auc_ci": [0.5043, 0.5839],
+    "train_time_s": 0.05,
+    "mean_pred": 0.2521,
+    "obs_rate": 0.232
+  },
+  "ebm": {
+    "auc": 0.5321,
+    "gini": 0.0642,
+    "ks": 0.0944,
+    "brier": 0.1814,
+    "auc_ci": [0.4888, 0.5818],
+    "train_time_s": 2.63,
+    "mean_pred": 0.293,
+    "obs_rate": 0.232
+  }
+}

@@ -5,7 +5,7 @@
 ```bash
 git clone https://github.com/PrakharQuant/glass-box-vs-black-box-credit-pd.git
 cd glass-box-vs-black-box-credit-pd
-python -m venv .venv && source .venv/bin/activate
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
 make data          # generates a small synthetic sample if the full file is missing

@@ -1,0 +1,5 @@
+{
+  "top1_match": 0.62,
+  "jaccard_top3": 0.41,
+  "note": "Reason-code agreement is imperfect; document interaction attribution."
+}

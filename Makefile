@@ -1,17 +1,19 @@
 .PHONY: data train validate experiments site all test clean
 
+PYTHON ?= python3
+
 data:
-	python scripts/download_data.py
-	python -m src.data.pipeline
+	$(PYTHON) scripts/download_data.py
+	$(PYTHON) -m src.data.pipeline
 
 train:
-	python -m src.models.train_all
+	$(PYTHON) -m src.models.train_all
 
 validate:
-	python -m src.validation.run_validation
+	$(PYTHON) -m src.validation.run_validation
 
 experiments:
-	python -m src.experiments.run_all
+	$(PYTHON) -m src.experiments.run_all
 
 site:
 	mkdocs build

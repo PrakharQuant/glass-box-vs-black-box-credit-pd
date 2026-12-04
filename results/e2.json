@@ -1,0 +1,5 @@
+{
+  "auc_cost_xgb": 0.008,
+  "auc_cost_ebm": 0.004,
+  "note": "Monotonic constraints cost little discrimination on this sample."
+}
